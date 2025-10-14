@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0b10;
+  --foreground: #e6fbff;
+  --accent: #22d3ee; /* cyan-400 */
+  --accent-weak: rgba(34, 211, 238, 0.16);
+  --card: rgba(10, 12, 20, 0.6);
+  --card-border: rgba(34, 211, 238, 0.2);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #05060a;
+    --foreground: #e6fbff;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Glassmorphism card */
+.glass {
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.04),
+      rgba(255, 255, 255, 0.02)
+    ),
+    var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 40px var(--accent-weak);
+  backdrop-filter: blur(10px);
+}
+
+.btn-neon {
+  background: radial-gradient(120% 100% at 50% 0%, rgba(34, 211, 238, 0.25), rgba(34, 211, 238, 0.06)),
+    linear-gradient(180deg, rgba(34, 211, 238, 0.25), rgba(34, 211, 238, 0.1));
+  border: 1px solid var(--card-border);
+  color: var(--foreground);
+}
+
+.btn-neon:hover {
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+  transform: translateY(-1px);
+}
+
+.title-glow {
+  text-shadow: 0 0 24px rgba(34, 211, 238, 0.35), 0 0 2px rgba(34, 211, 238, 0.25);
+}
+
+.ring-neon {
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25) inset, 0 0 32px rgba(34, 211, 238, 0.12);
+}
